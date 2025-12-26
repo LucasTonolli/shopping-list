@@ -13,26 +13,28 @@ const emit = defineEmits<{
 
 <template>
   <li class="item-card" :class="{ 'is-checked': item.checked }">
-    <label for="" class="item-content-wrapper">
+    <label class="item-content-wrapper">
       <div class="checkbox-area">
         <input type="checkbox" :checked="item.checked" @change="emit('toggle', item.id)" />
       </div>
 
       <div class="info-area">
         <div class="header-line">
-          <span class="item-name">
-            {{ item.name }}
-          </span>
+          <div class="flex gap-2 align-center">
+            <span class="item-name">
+              {{ item.name }}
+            </span>
+            <span v-if="item.quantity" class="badge-qty">
+              {{ item.quantity }}
+            </span>
+            <p v-if="item.observation" class="item-observation">
+              {{ item.observation }}
+            </p>
+          </div>
 
-          <span v-if="item.quantity" class="badge-qty">
-            {{ item.quantity }}
-          </span>
-
-          <p v-if="item.observation" class="item-observation">
-            {{ item.observation }}
-          </p>
-
-          <buton @click="emit('remove', item.id)" class="btn-remove"> &times; </buton>
+          <buton @click="emit('remove', item.id)" class="btn-remove">
+            <i class="ri-delete-bin-6-line"></i>
+          </buton>
         </div>
       </div>
     </label>
@@ -42,7 +44,7 @@ const emit = defineEmits<{
 <style scoped>
 .item-card {
   display: flex;
-  align-items: flex-start; /* Alinha ao topo caso tenha muitas obs */
+  align-items: center; /* Alinha ao topo caso tenha muitas obs */
   justify-content: space-between;
   background: white;
   padding: 12px;
@@ -51,10 +53,11 @@ const emit = defineEmits<{
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.item-card.is-done {
+.item-card.is-checked {
   opacity: 0.6;
 }
-.item-card.is-done .item-name {
+
+.item-card.is-checked .item-name {
   text-decoration: line-through;
 }
 
@@ -73,6 +76,7 @@ input[type='checkbox'] {
   width: 20px;
   height: 20px;
   accent-color: #42b883;
+  cursor: pointer;
 }
 
 .info-area {
@@ -87,6 +91,7 @@ input[type='checkbox'] {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  justify-content: space-between;
 }
 
 .item-name {
@@ -94,19 +99,12 @@ input[type='checkbox'] {
   font-size: 1rem;
 }
 
-.badge-qty {
+.item-observation {
   background-color: #eef2f5;
   color: #555;
   font-size: 0.8rem;
   padding: 2px 8px;
-  border-radius: 12px;
-  font-weight: bold;
-}
-
-.item-observation {
-  font-size: 0.85rem;
-  color: #666;
-  margin: 0;
+  border-radius: 4px;
   font-style: italic;
 }
 
@@ -114,7 +112,7 @@ input[type='checkbox'] {
   background: transparent;
   border: none;
   color: #ff4d4d;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   padding: 0 0 0 10px;
   line-height: 1;
   cursor: pointer;

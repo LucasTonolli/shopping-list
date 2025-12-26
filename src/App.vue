@@ -24,8 +24,6 @@ const handleAddItem = (data: { name: string; quantity?: string; observation?: st
     </header>
 
     <main>
-      <ShoppingInput @add="addItem" />
-
       <ul class="list-container">
         <ShoppingItem
           v-for="item in items"
