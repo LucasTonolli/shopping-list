@@ -5,22 +5,61 @@ import ShoppingItem from './components/ShoppingItem.vue'
 import AddItem from './components/dialogs/AddItem.vue'
 import ToastNotification from './components/toasts/ToastNotification.vue'
 
-const { items, addItem, removeItem, toggleItem } = useShopping()
+const { items, addItem, removeItem, toggleItem, clear } = useShopping()
 
 const isModalOpen = ref(false)
-const showToast = ref(false)
+
+const toast = ref({
+  show: false,
+  message: '',
+  type: 'success' as 'success' | 'error' | 'warning' | 'info',
+})
+
+const showNotification = (
+  message: string,
+  type: 'success' | 'error' | 'warning' | 'info' = 'success',
+) => {
+  console.log(message, type)
+  toast.value = {
+    show: true,
+    message,
+    type,
+  }
+
+  console.log(toast.value)
+}
 
 const handleAddItem = (data: { name: string; quantity?: string; observation?: string }) => {
   addItem(data)
   isModalOpen.value = false
-  showToast.value = true
+  showNotification('Item adicionado com sucesso!', 'success')
+}
+
+const handleClear = () => {
+  if (items.value.length === 0) return
+  if (confirm('Tem certeza que deseja apagar TODA a lista?')) {
+    clear()
+    showNotification('Lista limpa com sucesso!', 'info') // Se você tiver o toast
+  }
 }
 </script>
 
 <template>
   <div class="app-container">
-    <header>
-      <h1>Lista de compras 🛒</h1>
+    <header class="app-header">
+      <h1>
+        <i class="ri-shopping-basket-2-line" style="color: #42b883"></i>
+        Lista de compras
+      </h1>
+
+      <button
+        v-if="items.length > 0"
+        @click="handleClear"
+        class="btn-clear-all"
+        title="Limpar lista"
+      >
+        Limpar <i class="ri-delete-bin-line"></i>
+      </button>
     </header>
 
     <main>
@@ -48,9 +87,10 @@ const handleAddItem = (data: { name: string; quantity?: string; observation?: st
     <AddItem v-if="isModalOpen" @add="handleAddItem" @close="isModalOpen = false" />
 
     <ToastNotification
-      v-if="showToast"
-      message="Item adicionado com sucesso!"
-      @close="showToast = false"
+      v-if="toast.show"
+      :message="toast.message"
+      :type="toast.type"
+      @close="toast.show = false"
     />
   </div>
 </template>
@@ -66,15 +106,41 @@ const handleAddItem = (data: { name: string; quantity?: string; observation?: st
   position: relative;
 }
 
-header {
-  text-align: center;
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 2rem;
 }
+
 h1 {
+  /* Remova o margin ou ajuste conforme necessário */
+  margin: 0;
+  font-size: 1.5rem; /* Ajuste leve para caber no celular com o botão */
+}
+
+.btn-clear-all {
+  background: transparent;
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-clear-all:hover {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.btn-clear-all:active {
+  transform: scale(0.95);
 }
 
 .list-container {
