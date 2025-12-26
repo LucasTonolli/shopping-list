@@ -1,48 +1,71 @@
-# shopping-list
+# 🛍️ Vue 3 Shopping List
 
-This template should help get you started developing with Vue 3 in Vite.
+Uma Single Page Application (SPA) de lista de compras desenvolvida para praticar conceitos modernos de **Vue 3**, **TypeScript** e **UX Mobile-First**.
 
-## Recommended IDE Setup
+O projeto foca em código limpo, tipagem estrita e uso de APIs nativas do navegador (como Dialog e LocalStorage).
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## ✨ Funcionalidades
 
-## Recommended Browser Setup
+- **CRUD Completo:** Adicionar, listar, marcar como concluído e remover itens.
+- **Detalhamento:** Suporte para Nome, Quantidade e Observações por item.
+- **Persistência de Dados:** Uso de `localStorage` para manter a lista salva mesmo após fechar o navegador.
+- **Feedback Visual:** Sistema de Toast Notifications para sucesso, erro e avisos.
+- **UX Mobile-First:**
+  - Layout responsivo e áreas de toque otimizadas.
+  - Modal de adição estilo "Bottom Sheet" em mobile e "Dialog" centralizado em desktop.
+  - Animações fluidas de entrada e saída (CSS Transitions).
+- **Segurança:** Confirmação nativa antes de limpar toda a lista.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## 🛠️ Tecnologias e Conceitos
 
-## Type Support for `.vue` Imports in TS
+- **Framework:** [Vue.js 3](https://vuejs.org/) (Composition API + `<script setup>`)
+- **Linguagem:** [TypeScript](https://www.typescriptlang.org/) (Interfaces e Tipagem Estrita)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Estilização:** CSS Puro (Scoped CSS, Variáveis, Flexbox, Animações Keyframes).
+- **Ícones:** [RemixIcon](https://remixicon.com/)
+- **Padrões de Projeto:**
+  - **Composables:** Lógica de estado e persistência isolada em `useShopping.ts`.
+  - **Native Dialog:** Uso da tag HTML `<dialog>` para modais acessíveis e performáticos.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 🚀 Como rodar o projeto
 
-## Customize configuration
+Certifique-se de ter o [Node.js](https://nodejs.org/) instalado.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+1. **Clone o repositório:**
 
-## Project Setup
+```bash
+git clone [https://github.com/SEU-USUARIO/shopping-list-vue.git](https://github.com/SEU-USUARIO/shopping-list-vue.git)
+cd shopping-list
 
-```sh
+```
+
+2. **Instale as dependências:**
+
+```bash
 npm install
+
 ```
 
-### Compile and Hot-Reload for Development
+3. **Rode o servidor de desenvolvimento:**
 
-```sh
+```bash
 npm run dev
+
 ```
 
-### Type-Check, Compile and Minify for Production
+4. **Acesse no navegador:**
+   Geralmente em `http://localhost:5173`
 
-```sh
-npm run build
-```
+## 🎨 Detalhes de Implementação
 
-### Lint with [ESLint](https://eslint.org/)
+### Modal Híbrido (CSS)
 
-```sh
-npm run lint
-```
+O modal de adicionar itens se adapta ao dispositivo:
+
+- **Mobile:** Surge de baixo para cima (Bottom Sheet) para facilitar o uso com uma mão.
+- **Desktop:** Aparece centralizado com efeito de _pop-in_.
+  Tudo feito com CSS Media Queries e animações nativas, sem bibliotecas de UI pesadas.
+
+### Gerenciamento de Estado
+
+Não foi necessário usar Pinia ou Vuex. O estado é gerenciado através do _Composable Pattern_ (`useShopping`), que encapsula a reatividade (`ref`) e os efeitos colaterais (`watch` para LocalStorage), mantendo o componente `App.vue` limpo.
